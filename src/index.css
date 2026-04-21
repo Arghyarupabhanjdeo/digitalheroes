@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #4f46e5; /* Indigo 600 */
+  --color-secondary: #0ea5e9; /* Sky 500 */
+  --color-accent: #10b981; /* Emerald 500 */
+  --color-background: #f8fafc; /* Slate 50 */
+  --color-surface: #ffffff; /* White */
+  --color-border: #e2e8f0; /* Slate 200 */
+  --color-text-main: #0f172a; /* Slate 900 */
+  --color-text-muted: #64748b; /* Slate 500 */
+}
+
+@utility glass {
+  @apply bg-surface border border-border shadow-sm;
+}
+
+@utility glass-card {
+  @apply bg-surface rounded-xl p-6 border border-border shadow-sm transition-all duration-200;
+}
+
+@utility glass-card-hover {
+  @apply border-primary/20 shadow-md;
+}
+
+@utility gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+}
+
+@utility btn-primary {
+  @apply px-6 py-2.5 rounded-lg bg-primary text-white font-medium 
+         hover:bg-primary/90 hover:shadow-lg active:scale-95 transition-all;
+}
+
+@utility input-field {
+  @apply bg-surface border border-border rounded-lg px-4 py-2.5 text-text-main
+         focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-text-main min-h-screen font-sans antialiased;
+  }
+}
+
+@utility skeleton {
+  @apply bg-slate-200 animate-pulse rounded;
+}
+
+/* Custom Scrollbar for Light Theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full hover:bg-slate-300 transition-colors;
+}
